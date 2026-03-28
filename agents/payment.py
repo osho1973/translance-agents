@@ -110,7 +110,7 @@ TRANSLANCE - PAYMENT RECEIPT
 Payment ID: {payment.get('id', 'N/A')}
 Date: {payment.get('created_at', datetime.now().isoformat())}
 
-Job ID: {payment.get('job_id', 'N/A'}
+Job ID: {payment.get('job_id', 'N/A')}
 
 ----------------------------------------
 Amount:        ${payment.get('amount', 0):.2f}

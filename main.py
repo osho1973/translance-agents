@@ -21,14 +21,14 @@ class TranslanceOrchestrator:
     
     def print_banner(self):
         print("""
-╔═══════════════════════════════════════════╗
-║        TRANSLANCE AGENTS v1.0           ║
-║   AI-Powered Translation Job Finder      ║
-╚═══════════════════════════════════════════╝
+===========================================
+       TRANSLANCE AGENTS v1.0
+   AI-Powered Translation Job Finder
+===========================================
         """)
     
     def show_status(self):
-        print("\n📊 SYSTEM STATUS")
+        print("\n[S] SYSTEM STATUS")
         print("-" * 40)
         
         jobs = db.get_jobs()
@@ -40,7 +40,7 @@ class TranslanceOrchestrator:
         print(f"  - Translated: {translated}")
         
         earnings = self.payment.get_earnings()
-        print(f"\n💰 EARNINGS")
+        print(f"\n[$] EARNINGS")
         print(f"  - Total: ${earnings['total']:.2f}")
         print(f"  - Completed: ${earnings['completed']:.2f}")
         print(f"  - Pending: ${earnings['pending']:.2f}")
@@ -48,31 +48,31 @@ class TranslanceOrchestrator:
         print("-" * 40)
     
     def run_cycle(self):
-        print(f"\n⏰ [{datetime.now().strftime('%H:%M:%S')}] Starting cycle...")
+        print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Starting cycle...")
         
-        print("\n🔍 [1/3] Running Crawler Agent...")
+        print("\n[1/3] Running Crawler Agent...")
         jobs_found = self.crawler.run()
         
-        print("\n🤖 [2/3] Running Translator Agent...")
+        print("\n[2/3] Running Translator Agent...")
         translations = self.translator.run_pending_jobs()
         
-        print("\n💳 [3/3] Processing Payments...")
+        print("\n[3/3] Processing Payments...")
         for job in db.get_jobs(status="TRANSLATED").data:
             self.payment.process_job_payment(job, {})
         
-        print("\n✅ Cycle complete!")
+        print("\n[OK] Cycle complete!")
         self.show_status()
     
     def run_once(self):
         self.print_banner()
         self.run_cycle()
-        print("\n🎉 Test complete!")
+        print("\n[DONE] Test complete!")
     
     def run_scheduler(self):
         self.print_banner()
         
         interval = config.SEARCH_INTERVAL_MINUTES
-        print(f"⏰ Scheduler started - running every {interval} minutes")
+        print(f"[SCHEDULER] Started - running every {interval} minutes")
         
         schedule.every(interval).minutes.do(self.run_cycle)
         
@@ -83,7 +83,7 @@ class TranslanceOrchestrator:
     
     def stop(self):
         self.is_running = False
-        print("\n⏹️ Scheduler stopped")
+        print("\n[STOP] Scheduler stopped")
 
 def main():
     import sys

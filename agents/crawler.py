@@ -147,17 +147,17 @@ class CrawlerAgent:
         
         all_jobs = []
         
-        print("🔍 Searching Upwork...")
+        print("[CRAWLER] Searching Upwork...")
         all_jobs.extend(self.search_upwork(keywords))
         
-        print("🔍 Searching Fiverr...")
+        print("[CRAWLER] Searching Fiverr...")
         all_jobs.extend(self.search_fiverr(keywords))
         
-        print("🔍 Searching web...")
+        print("[CRAWLER] Searching web...")
         for kw in keywords:
             all_jobs.extend(self.search_generic(kw))
         
-        print(f"📊 Found {len(all_jobs)} jobs")
+        print(f"[CRAWLER] Found {len(all_jobs)} jobs")
         
         for job in all_jobs:
             try:
@@ -165,12 +165,15 @@ class CrawlerAgent:
             except Exception as e:
                 print(f"Error saving job: {e}")
         
-        db.save_crawl_result({
-            "platforms": self.platforms,
-            "keywords": keywords,
-            "jobs_found": len(all_jobs),
-            "timestamp": datetime.now().isoformat()
-        })
+        try:
+            db.save_crawl_result({
+                "platforms": self.platforms,
+                "keywords": keywords,
+                "jobs_found": len(all_jobs),
+                "timestamp": datetime.now().isoformat()
+            })
+        except:
+            pass
         
         return all_jobs
 
